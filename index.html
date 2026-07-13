@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>استبيان علمي | الفيديوهات القصيرة والتركيز والإنتاجية</title>
+<meta name="description" content="استبيان علمي مجهول الهوية حول استخدام الفيديوهات القصيرة وتأثيرها على التركيز والإنتاجية">
+<meta name="robots" content="noindex, nofollow">
+
+<!-- خطوط عربية -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- خلفية زخرفية ناعمة -->
+<div class="bg-decor" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<div id="app" class="app">
+
+  <!-- ===================== شاشة التحميل ===================== -->
+  <div id="loader" class="loader-screen">
+    <div class="loader-ring"></div>
+  </div>
+
+  <!-- ===================== شريط التقدم ===================== -->
+  <header class="progress-header" id="progressHeader" hidden>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-meta">
+      <span id="progressText">١ / ١٥</span>
+      <span id="sectionText" class="section-badge"></span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+
+    <!-- ===================== شاشة الترحيب ===================== -->
+    <section class="screen intro-screen active" id="screen-intro" aria-live="polite">
+      <div class="card intro-card">
+        <div class="emoji-badge">📱</div>
+        <h1 class="intro-title">استبيان علمي</h1>
+        <p class="intro-subtitle">استخدام الفيديوهات القصيرة وتأثيرها على التركيز والإنتاجية</p>
+
+        <div class="divider"></div>
+
+        <h2 class="welcome-heading">مرحبًا بك 👋</h2>
+        <p class="intro-text">
+          نشكرك على وقتك في المشاركة. هذا الاستبيان <strong>مجهول الهوية بالكامل</strong>،
+          ولن يتم جمع أي معلومات شخصية تكشف هويتك. لا توجد إجابات صحيحة أو خاطئة —
+          كل ما نحتاجه هو إجابتك الصادقة والتلقائية.
+        </p>
+        <p class="intro-text">
+          ستُستخدم النتائج حصريًا لأغراض البحث العلمي وبناء نموذج رياضي لفهم العلاقة بين
+          استخدام الفيديوهات القصيرة والتركيز والإنتاجية.
+        </p>
+
+        <div class="intro-info-row">
+          <div class="info-pill">
+            <span class="info-icon">⏱</span>
+            <span>أقل من دقيقتين</span>
+          </div>
+          <div class="info-pill">
+            <span class="info-icon">🔒</span>
+            <span>مجهول تمامًا</span>
+          </div>
+          <div class="info-pill">
+            <span class="info-icon">🎯</span>
+            <span>١٥ سؤال فقط</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-start" id="btnStart">
+          ابدأ الاستبيان
+          <span class="btn-arrow">←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== حاوية الأسئلة (تُبنى ديناميكيًا) ===================== -->
+    <section class="screen question-screen" id="screen-question" aria-live="polite"></section>
+
+    <!-- ===================== شاشة الشكر ===================== -->
+    <section class="screen thanks-screen" id="screen-thanks" aria-live="polite">
+      <div class="card thanks-card">
+        <div class="success-anim" id="successAnim">
+          <svg viewBox="0 0 100 100" class="success-svg">
+            <circle class="success-circle" cx="50" cy="50" r="45"/>
+            <path class="success-check" d="M27 50 L43 65 L75 33"/>
+          </svg>
+        </div>
+        <div class="emoji-badge">🎉</div>
+        <h1 class="thanks-title">شكرًا لمشاركتك</h1>
+        <p class="thanks-text">تم تسجيل إجابتك بنجاح.</p>
+        <p class="thanks-text muted">
+          مشاركتك ستساعد في فهم العلاقة بين استخدام الفيديوهات القصيرة والتركيز والإنتاجية،
+          والمساهمة في تطوير نموذج رياضي يعتمد على بيانات واقعية.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== شاشة خطأ الإرسال ===================== -->
+    <section class="screen error-screen" id="screen-error" aria-live="polite">
+      <div class="card thanks-card">
+        <div class="emoji-badge">⚠️</div>
+        <h1 class="thanks-title">حدث خطأ في الإرسال</h1>
+        <p class="thanks-text muted">يبدو أن الاتصال بالإنترنت غير مستقر. جرّب مرة أخرى.</p>
+        <button class="btn btn-primary" id="btnRetry">إعادة المحاولة</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== أزرار التنقل ===================== -->
+  <footer class="nav-footer" id="navFooter" hidden>
+    <button class="btn btn-ghost" id="btnBack">
+      <span class="btn-arrow">→</span>
+      السابق
+    </button>
+    <button class="btn btn-primary" id="btnNext" disabled>
+      التالي
+      <span class="btn-arrow">←</span>
+    </button>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
